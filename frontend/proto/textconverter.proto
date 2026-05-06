@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package textconverter;
+
+option go_package = "textconverter/proto";
+
+enum TransformType {
+  TRANSFORM_TYPE_UNSPECIFIED = 0;
+  UPPERCASE = 1;
+  LOWERCASE = 2;
+  REVERSE = 3;
+  CAPITALIZE = 4;
+}
+
+message TransformRequest {
+  string input = 1;
+  TransformType transform_type = 2;
+}
+
+message TransformResponse {
+  string result = 1;
+}
+
+service TextConverterService {
+  rpc Transform(TransformRequest) returns (TransformResponse);
+}
