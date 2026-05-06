@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package textconverter;
+
+option go_package = "textconverter/proto";
+
+enum TransformType {
+  TRANSFORM_TYPE_UNSPECIFIED = 0;
+
+  // 大小写转换
+  UPPERCASE = 1;
+  LOWERCASE = 2;
+  CAPITALIZE = 3;
+  Title_Case = 4;
+  aLtErNaTiNg_CaSe = 5;
+  iNVERT_cASE = 6;
+  Sentence_case = 7;
+
+  // 反转与重复
+  REVERSE = 8;
+  DUPLICATE = 9;
+  REPEAT = 10;
+
+  // 空格与换行处理
+  REMOVE_SPACES = 11;
+  REMOVE_EXTRA_SPACES = 12;
+  TRIM = 13;
+  UNWRAP_LINES = 14;
+
+  // 编码转换
+  URL_ENCODE = 15;
+  URL_DECODE = 16;
+  BASE64_ENCODE = 17;
+  BASE64_DECODE = 18;
+  HTML_ENCODE = 19;
+  HTML_DECODE = 20;
+  ROT13 = 21;
+
+  // 数字与技术转换
+  NUMBERS_TO_WORDS = 22;
+  WORDS_TO_NUMBERS = 23;
+  leetspeak = 24;
+
+  // 排序与打乱
+  SORT_LINES_ASC = 25;
+  SORT_LINES_DESC = 26;
+  SHUFFLE_LINES = 27;
+
+  // 统计信息 (仅返回信息，不改变文本)
+  WORD_COUNT = 28;
+  LINE_COUNT = 29;
+  CHARACTER_COUNT = 30;
+
+  // 字符转换
+  ROTATE_CHARACTERS = 31;
+  PAD_CENTER = 32;
+  PAD_LEFT = 33;
+  PAD_RIGHT = 34;
+}
+
+message TransformRequest {
+  string input = 1;
+  TransformType transform_type = 2;
+}
+
+message TransformResponse {
+  string result = 1;
+}
+
+message BatchTransformRequest {
+  string input = 1;
+  repeated TransformType transform_types = 2;
+}
+
+message BatchTransformResponse {
+  string result = 1;
+  repeated string steps = 2;
+}
+
+message CustomTransformRequest {
+  string input = 1;
+  string pattern = 2;
+  string replacement = 3;
+  bool case_sensitive = 4;
+}
+
+message CustomTransformResponse {
+  string result = 1;
+  int32 replacements = 2;
+}
+
+service TextConverterService {
+  rpc Transform(TransformRequest) returns (TransformResponse);
+  rpc BatchTransform(BatchTransformRequest) returns (BatchTransformResponse);
+  rpc CustomTransform(CustomTransformRequest) returns (CustomTransformResponse);
+}
